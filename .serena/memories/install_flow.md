@@ -13,6 +13,9 @@ Two-layer install system:
     (a fork of the upstream Prezto git module aliases).
   - Both copies overwrite tracked files of the Prezto git checkout, so `~/.zprezto` always shows
     them as modified; upstream Prezto changes to those files must be merged into this repo by hand.
+  - `dotfiles/.config/` mirrors the layout of `~/.config`. Only `direnv/direnv.toml` is
+    symlinked (into `~/.config/direnv/`), by a hardcoded line in `install.sh`; a new file there
+    needs its own line.
   - `dotfiles/wsl/{wsl.conf,resolv_template.conf}` → `sudo` symlinked into `/etc/` when
     `get-os.sh` reports `linux`. **Known TODO**: no WSL-vs-native-Linux guard yet.
 
@@ -43,5 +46,5 @@ Two-layer install system:
 - `linux/apt-update.sh` — apt update / upgrade / full-upgrade / autoremove / autoclean.
 
 ## Current `dotfiles/` subdirs
-- `wsl/`, `zprezto/` (both special-cased, see above). `zprezto/` holds `runcoms/` and
-  `modules/git/`, mirroring `~/.zprezto`.
+- `.config/`, `wsl/`, `zprezto/` (all special-cased, see above). `zprezto/` holds `runcoms/`
+  and `modules/git/`, mirroring `~/.zprezto`. `.config/` holds `direnv/direnv.toml`.

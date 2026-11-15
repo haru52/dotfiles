@@ -31,6 +31,10 @@ shopt -u dotglob nullglob
 cp -fv "${dotfiles_path}"/zprezto/runcoms/* "${HOME}/.zprezto/runcoms"
 cp -fv "${dotfiles_path}"/zprezto/modules/git/* "${HOME}/.zprezto/modules/git"
 
+# direnv
+mkdir -p "${HOME}/.config/direnv"
+ln -sfv "${dotfiles_path}"/.config/direnv/direnv.toml "${HOME}/.config/direnv/direnv.toml"
+
 # OS specific installation
 
 # WSL2 Linux

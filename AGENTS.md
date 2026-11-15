@@ -44,6 +44,7 @@ The repo is a two-layer install system:
    - `dotfiles/zprezto/` mirrors the layout of `~/.zprezto`. `dotfiles/zprezto/runcoms/{zpreztorc,zprofile,zshrc}` are **copied** (not symlinked) into `~/.zprezto/runcoms`, where Prezto's own `~/.zshrc`, `~/.zprofile`, etc. symlinks point. Edits take effect only after `make install` and a new shell.
    - `dotfiles/zprezto/modules/git/alias.zsh` is copied over `~/.zprezto/modules/git/alias.zsh`. It is a fork of the upstream Prezto git module's aliases.
    - Both copies overwrite tracked files in the Prezto git checkout, so `~/.zprezto` always shows them as modified, and upstream Prezto changes to those files have to be merged into this repo by hand.
+   - `dotfiles/.config/` mirrors the layout of `~/.config`. Currently only `direnv/direnv.toml` is symlinked, by a hardcoded line in `install.sh`, so a new file there needs its own line.
    - `dotfiles/wsl/{wsl.conf,resolv_template.conf}` is symlinked into `/etc/` only when `get-os.sh` reports `linux` (this branch currently has no WSL-vs-native-Linux guard — see the TODO in `install.sh`).
    - `.gitconfig` uses `includeIf "gitdir:~/workspace/haru52/"` to load `.gitconfig_personal`, which switches the global excludes file to `~/.gitignore_global_personal`.
 
