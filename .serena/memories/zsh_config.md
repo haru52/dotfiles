@@ -19,8 +19,8 @@ They are copied into `~/.zprezto` by `install.sh` (see `install_flow`), so chang
   - It defines `$os` via an inline `uname` switch, since the copied runcom cannot call `get-os.sh`.
   - `typeset -gU cdpath fpath mailpath path PATH` dedupes; `PATH` is listed because `-U` on
     `path` doesn't dedupe `export PATH=...` string assignments.
-  - Order matters: later prepends win. `brew shellenv` runs before the asdf shims are
-    prepended so asdf keeps precedence.
+  - Order matters: later prepends win. `brew shellenv` runs first, then `~/.local/bin` (so
+    uv-managed `python`/`python3` beat Homebrew's), then the asdf shims, so asdf keeps precedence.
 - `zshrc`: interactive-only setup — Prezto init, aliases (aliases aren't inherited by child
   processes), shell functions, completion/hook `eval`s (fzf, direnv, uv), `GPG_TTY`, and the
   Claude Code / MCP helpers (`claudes`, `claude-serena*`, `claude-rm-serena`, `serena-update`,

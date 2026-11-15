@@ -89,7 +89,6 @@ case $(uname) in
 esac
 
 export PATH=${HOME}/bin:${PATH}
-export PATH="${HOME}/.local/bin:${PATH}"
 
 # Mac
 if [[ "${os}" = "mac" ]]; then
@@ -122,6 +121,9 @@ if [[ "${os}" = "linux" ]]; then
   # Homebrew
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv || true)"
 fi
+
+# Prepend after brew shellenv so uv-managed python/python3 win over Homebrew's
+export PATH="${HOME}/.local/bin:${PATH}"
 
 # asdf
 export ASDF_DATA_DIR="${HOME}/.asdf"

@@ -57,7 +57,7 @@ The repo is a two-layer install system:
 ## Zsh configuration (Prezto)
 
 - The runcoms keep the upstream Prezto template structure (Sorin Ionescu header). Personal additions go below the `# Custom` marker in `zprofile` and the `# Customize to your needs...` marker in `zshrc`.
-- `zprofile` holds environment variables and `PATH`. Prezto's `zshenv` also sources it for non-login, non-interactive shells, so it must not reference positional parameters such as `$1`. `typeset -gU ... path PATH` dedupes entries. Later prepends win: `brew shellenv` runs before the asdf shims are prepended, so asdf keeps precedence.
+- `zprofile` holds environment variables and `PATH`. Prezto's `zshenv` also sources it for non-login, non-interactive shells, so it must not reference positional parameters such as `$1`. `typeset -gU ... path PATH` dedupes entries. Later prepends win: `brew shellenv` runs first, then `~/.local/bin` (so uv-managed `python`/`python3` beat Homebrew's), then the asdf shims, so asdf keeps precedence.
 - `zshrc` holds interactive-only setup: Prezto init, aliases, shell functions, completion and hook `eval`s (fzf, direnv, uv), `GPG_TTY`, and the Claude Code / MCP helper aliases.
 - Prezto modules are enabled in `zpreztorc` (`zstyle ':prezto:load' pmodule`). ssh-agent is managed solely by the Prezto `ssh` module, which loads `id_ed25519`; don't add keychain or another agent launcher.
 
