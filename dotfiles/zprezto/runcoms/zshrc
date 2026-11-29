@@ -50,6 +50,8 @@ alias claude-rm-serena="claude mcp remove serena"
 
 alias serena-update="uv tool upgrade serena-agent"
 
+alias doc="code $HOME/workspace/haru52/documents"
+
 # GitHub MCP
 # https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md
 # Reads GITHUB_PAT from ./.env and fails if it is missing or empty.
