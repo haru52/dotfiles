@@ -32,6 +32,10 @@ eval "$(uvx --generate-shell-completion zsh || true)"
 # Restart the login shell
 alias refresh='exec "$SHELL" -l'
 
+# Open WebUI
+# https://docs.openwebui.com/#quick-start
+alias owui='DATA_DIR=~/.open-webui uvx --python 3.12 open-webui@latest serve'
+
 # Claude Code and MCP servers
 
 # Serena MCP
