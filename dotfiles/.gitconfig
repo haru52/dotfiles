@@ -26,5 +26,3 @@
 	ui = true
 [init]
 	defaultBranch = main
-[includeIf "gitdir:~/workspace/haru52/"]
-	path = ~/.gitconfig_personal
