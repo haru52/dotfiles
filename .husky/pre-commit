@@ -1,2 +1,3 @@
 # shellcheck shell=sh
+
 npx lint-staged
