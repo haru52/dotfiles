@@ -37,7 +37,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/cz-commitlint": "^21.3.0",
-    "@secretlint/secretlint-rule-preset-recommend": "^6.0.2",
+    "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "commitizen": "^4.3.2",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
