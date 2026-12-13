@@ -1,5 +1,2 @@
-#!/bin/sh
-# shellcheck disable=SC1091
-. "$(dirname "$0")/_/husky.sh"
-
+# shellcheck shell=sh
 npx --no -- commitlint --edit "$1"
