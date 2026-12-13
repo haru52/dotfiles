@@ -4,8 +4,8 @@
   "description": "haru's dotfiles.",
   "private": true,
   "engines": {
-    "node": "^22.20.0",
-    "npm": "^11.6.1"
+    "node": "^24.24.0",
+    "npm": "^12.2.3"
   },
   "scripts": {
     "lint": "run-s --continue-on-error lint:*",
