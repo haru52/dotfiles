@@ -1,7 +1,7 @@
 ---
 "*":
   - secretlint
-  - prettier --check
+  - prettier --check --ignore-unknown
 "*.{md,markdown}":
   - markdownlint
   - make lint-text
