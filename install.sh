@@ -17,11 +17,11 @@ if [[ ! -d "${dotfiles_path}" ]]; then
   exit 1
 fi
 
-# Symlink every regular file in dotfiles/ (dotfiles included) into $HOME.
+# Symlink every regular file in dotfiles/ (dotfiles included, .DS_Store excluded) into $HOME.
 # dotglob: match names starting with '.'; nullglob: an empty directory yields no iterations.
 shopt -s dotglob nullglob
 for file_path in "${dotfiles_path}"/*; do
-  if [[ -f "${file_path}" ]]; then
+  if [[ -f "${file_path}" && "${file_path##*/}" != .DS_Store ]]; then
     ln -sfv "${file_path}" "${HOME}"
   fi
 done
@@ -31,9 +31,27 @@ shopt -u dotglob nullglob
 cp -fv "${dotfiles_path}"/zprezto/runcoms/* "${HOME}/.zprezto/runcoms"
 cp -fv "${dotfiles_path}"/zprezto/modules/git/* "${HOME}/.zprezto/modules/git"
 
-# direnv
-mkdir -p "${HOME}/.config/direnv"
-ln -sfv "${dotfiles_path}"/.config/direnv/direnv.toml "${HOME}/.config/direnv/direnv.toml"
+# ~/.config
+# Recursively symlink every regular file under src_dir into dest_dir, keeping its relative path.
+# .DS_Store files are skipped.
+# Recurses by hand instead of using globstar because /bin/bash on macOS is 3.2.
+link_files_recursively() {
+  local src_dir=$1 dest_dir=$2 path
+  for path in "${src_dir}"/*; do
+    if [[ "${path##*/}" == .DS_Store ]]; then
+      continue
+    elif [[ -d "${path}" ]]; then
+      link_files_recursively "${path}" "${dest_dir}/${path##*/}"
+    elif [[ -f "${path}" ]]; then
+      mkdir -p "${dest_dir}"
+      ln -sfv "${path}" "${dest_dir}"
+    fi
+  done
+}
+
+shopt -s dotglob nullglob
+link_files_recursively "${dotfiles_path}/.config" "${HOME}/.config"
+shopt -u dotglob nullglob
 
 # OS specific installation
 
